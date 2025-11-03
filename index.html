@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Calculator</title>
+  </head>
+  <body>
+    <h1 class="main-heading">My Calculator</h1>
+    <div class="container">
+      <input type="text" id="display"
+      onclick="element=document.querySelector('#display');"
+      readonly />
+      <div class="button-container">
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=1;
+      element.value=calStr;
+      "
+        >
+          1
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=2;
+      element.value=calStr;
+      "
+        >
+          2
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=3;
+      element.value=calStr;
+      "
+        >
+          3
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+='/';
+      element.value=calStr;
+      "
+        >
+          /
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=4;
+      element.value=calStr;
+      "
+        >
+          4
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=5;
+      element.value=calStr;
+      "
+        >
+          5
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=6;
+      element.value=calStr;
+      "
+        >
+          6
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+='*';
+      element.value=calStr;
+      "
+        >
+          *
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=7;
+      element.value=calStr;
+      "
+        >
+          7
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=8;
+      element.value=calStr;
+      "
+        >
+          8
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=9;
+      element.value=calStr;
+      "
+        >
+          9
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+='+';
+      element.value=calStr;
+      "
+        >
+          +
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr='';
+      element.value=calStr;
+      "
+          style="background-color: rgb(244, 32, 32)"
+        >
+          C
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+=0;
+      element.value=calStr;
+      "
+        >
+          0
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+='.';
+      element.value=calStr;
+      "
+        >
+          .
+        </button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+='-';
+      element.value=calStr;
+      "
+        >
+          -
+        </button>
+        <button class="btn"
+        onclick="
+        let calResult=evaluateExpression(calStr);
+        let element=document.querySelector('#display');
+        element.value=calResult;
+        "
+        >=</button>
+        <button
+          class="btn"
+          onclick="
+      let element=document.querySelector('#display');
+      calStr+='%';
+      element.value=calStr;
+      "
+        >
+          %
+        </button>
+      </div>
+    </div>
+    <script>
+      let calStr = "";
+      function evaluateExpression(expr) {
+        try {
+          let result = eval(expr); // evaluates the string as JS expression
+          return result;
+        } catch (error) {
+          return "Invalid Expression";
+        }
+      }
+
+      const display = document.querySelector("#display");
+
+    document.addEventListener("keydown", function(e) {
+      if (/[0-9+\-*/.]/.test(e.key)) {
+        // if number or operator is pressed
+        display.value += e.key;
+      } else if (e.key === "Enter") {
+          
+        // if Enter is pressed → evaluate
+        try {
+          if(display.value==''){
+            display.value=0;
+          }
+          else{
+            display.value = eval(display.value);
+          }
+          
+        } catch {
+          display.value = "Error";
+        }
+      } else if (e.key === "Backspace") {
+        // remove last character
+        display.value = display.value.slice(0, -1);
+      } else if (e.key === "Escape") {
+        // clear screen
+        display.value = "";
+      }
+    });
+    </script>
+  </body>
+</html>
